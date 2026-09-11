@@ -48,6 +48,7 @@ mkdir -p "$DEST"
 # Files to sync (whitelist — explicitly NOT mirroring everything)
 INCLUDE=(
   "project_pa_local.md"
+  "project_pa_local_archive.md"
   "project_heye_lab.md"
   "project_account_structure.md"
   "feedback_pal_brand_system.md"

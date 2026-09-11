@@ -139,3 +139,22 @@ Full body at `heyedeploy/framework.md`.
 - Nick acknowledged Treasurer role; LegalZoom-instructions brief drafted at `heyedeploy/docs/briefs/2026-05-01-nick-legalzoom-instructions.md` awaiting Winston review/send
 - Cliff Strain Secretary brief archived as superseded (retained as historical reference + alternate)
 - Nextra docs scaffold paused on `site-scaffold-paused` branch — pending Winston's merge/deploy decision (heyedeploy.com landing + docs combo)
+
+**2026-07-10 — HeyeBeam naming angle (Winston, during Grok-review triage):** discussing
+"HeyeBeam" with Nick as an umbrella product name with CrossRef as an engine within it,
+all under HeyeLab. Also considering a `.lighting` TLD ("we probably have almost any
+availability we want there"). Driver: Crossref.org (scholarly DOI registry) name
+collision flagged in Nick's pre-release review. Not a release blocker — vertical
+qualifier ("electrical & lighting") shipped in crossref.app titles as mitigation.
+SEO interplay: decide the name BEFORE deep SEO equity accrues on crossref.app.
+
+**2026-07-10 (later) — DECIDED: HeyeBeam.** Winston: "HeyeBeam it is." heyebeam.com
+already owned; becomes the canonical domain for the CrossRef product (CrossRef stays
+the engine/tool name inside — nav says "Cross-Reference"). crossref.app 301s per-URL
+into it permanently (never lapse the registration). Mailboxes to create on
+@heyebeam.com, not @crossref.app. Migration = first task of the next CrossRef session.
+
+**2026-07-10 (same day) — CUTOVER EXECUTED.** heyebeam.com live + canonical;
+crossref.app 308s per-URL permanently; brand HeyeBeam / tool "Cross-Reference" /
+engine CrossRef. Team-scoped VERCEL_TOKEN in crossref/.env.local enables API domain/
+DNS/log ops (CLI still banned). Pending: mailbox forwards, GSC change-of-address.
