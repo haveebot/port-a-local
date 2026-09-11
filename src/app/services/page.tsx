@@ -1,4 +1,5 @@
 import Navigation from "@/components/Navigation";
+import { RENTALS_OFFERED, RETIRED_RENTAL_HREFS } from "@/data/rentals-status";
 import BusinessCard from "@/components/BusinessCard";
 import Footer from "@/components/Footer";
 import { getBusinessesByCategory } from "@/data/businesses";
@@ -9,10 +10,12 @@ import PortalIcon, { type PortalIconName } from "@/components/brand/PortalIcon";
 export const metadata: Metadata = {
   title: "Services — Port A Local | Port Aransas, TX",
   description:
-    "Book golf cart rentals, beach setups & maintenance directly through Port A Local. Plus every local service provider on the island — vetted and approved.",
+    RENTALS_OFFERED
+      ? "Book golf cart rentals, beach setups & maintenance directly through Port A Local. Plus every local service provider on the island — vetted and approved."
+      : "Book maintenance directly through Port A Local. Plus every local service provider on the island, vetted and approved.",
 };
 
-const PORTALS: Array<{
+const ALL_PORTALS: Array<{
   href: string;
   iconName: PortalIconName;
   title: string;
@@ -52,6 +55,8 @@ const PORTALS: Array<{
     cta: "Book a Clean",
   },
 ];
+
+const PORTALS = ALL_PORTALS.filter((p) => RENTALS_OFFERED || !RETIRED_RENTAL_HREFS.has(p.href));
 
 export default function ServicesPage() {
   const businesses = getBusinessesByCategory("services");

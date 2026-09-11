@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import RentalsRetired from "@/components/RentalsRetired";
+import { RENTALS_OFFERED } from "@/data/rentals-status";
 import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -103,6 +105,10 @@ export default function RentPage() {
       setErrorMsg("Something went wrong. Please try again or email hello@theportalocal.com.");
     }
   };
+
+  if (!RENTALS_OFFERED) {
+    return <RentalsRetired />;
+  }
 
   if (status === "success") {
     return (

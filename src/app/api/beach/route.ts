@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { RENTALS_OFFERED, RENTALS_RETIRED_MESSAGE } from "@/data/rentals-status";
 import { emailLayout } from "@/lib/emailLayout";
 import { getBeachProductLabel } from "@/data/beach-products";
 import { sendPalEmail } from "@/lib/palEmail";
@@ -25,6 +26,9 @@ function formatDate(dateStr: string) {
 }
 
 export async function POST(req: NextRequest) {
+  if (!RENTALS_OFFERED) {
+    return NextResponse.json({ error: RENTALS_RETIRED_MESSAGE }, { status: 410 });
+  }
   const body = await req.json();
   const {
     name,

@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import RentalsRetired from "@/components/RentalsRetired";
+import { RENTALS_OFFERED } from "@/data/rentals-status";
 import Image from "next/image";
 import Link from "next/link";
 import Navigation from "@/components/Navigation";
@@ -179,6 +181,10 @@ export default function BeachPage() {
       setErrorMsg("Something went wrong. Please try again.");
     }
   };
+
+  if (!RENTALS_OFFERED) {
+    return <RentalsRetired />;
+  }
 
   if (status === "success") {
     return (

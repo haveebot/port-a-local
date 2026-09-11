@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RENTALS_OFFERED } from "@/data/rentals-status";
 import { categories } from "@/data/categories";
 import LighthouseMark from "@/components/brand/LighthouseMark";
 import PortalIcon, { type PortalIconName } from "@/components/brand/PortalIcon";
@@ -125,6 +126,7 @@ export default function Footer() {
                   <PortalIcon name="services" className="w-3.5 h-3.5 text-coral-400 shrink-0" /> List on Locals
                 </Link>
               </li>
+              {RENTALS_OFFERED && (
               <li>
                 <Link
                   href="/rent"
@@ -133,6 +135,8 @@ export default function Footer() {
                   <PortalIcon name="cart" className="w-3.5 h-3.5 text-coral-400 shrink-0" /> Golf Cart Rentals
                 </Link>
               </li>
+              )}
+              {RENTALS_OFFERED && (
               <li>
                 <Link
                   href="/beach"
@@ -141,6 +145,7 @@ export default function Footer() {
                   <PortalIcon name="beach" className="w-3.5 h-3.5 text-coral-400 shrink-0" /> Beach Rentals
                 </Link>
               </li>
+              )}
               <li>
                 <Link
                   href="/maintenance"

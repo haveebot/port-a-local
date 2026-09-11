@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { RENTALS_OFFERED, RENTALS_RETIRED_MESSAGE } from "@/data/rentals-status";
 import Stripe from "stripe";
 import {
   getBeachProduct,
@@ -20,6 +21,9 @@ const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://theportalocal.com";
 const BEACH_RENTALS_SUSPENDED: boolean = false;
 
 export async function POST(req: NextRequest) {
+  if (!RENTALS_OFFERED) {
+    return NextResponse.json({ error: RENTALS_RETIRED_MESSAGE }, { status: 410 });
+  }
   if (BEACH_RENTALS_SUSPENDED) {
     return NextResponse.json(
       { error: "Beach setups are temporarily unavailable. Please check back soon." },

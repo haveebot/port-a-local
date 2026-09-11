@@ -1,4 +1,5 @@
 import Fuse from "fuse.js";
+import { RENTALS_OFFERED, RETIRED_RENTAL_SLUGS } from "@/data/rentals-status";
 import { businesses, type Business } from "@/data/businesses";
 import { stories } from "@/data/stories";
 import { dispatches } from "@/data/dispatches";
@@ -179,7 +180,7 @@ const archiveItems: GullyItem[] = archivePhotos.map((p) => ({
  * Gully only finds matching directory listings, not the actual
  * portal landing pages.
  */
-const portalItems: GullyItem[] = [
+const allPortalItems: GullyItem[] = [
   {
     type: "portal" as const,
     slug: "deliver",
@@ -339,6 +340,10 @@ const portalItems: GullyItem[] = [
     href: "/locals",
   },
 ];
+
+const portalItems: GullyItem[] = allPortalItems.filter(
+  (p) => RENTALS_OFFERED || !RETIRED_RENTAL_SLUGS.has(p.slug),
+);
 
 /**
  * Island Essentials sections — practical info that already lives on

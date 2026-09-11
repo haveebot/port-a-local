@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { RENTALS_OFFERED, RETIRED_RENTAL_SLUGS } from "@/data/rentals-status";
 import { getAllBusinessSlugs } from "@/data/businesses";
 import { stories } from "@/data/stories";
 import { dispatches } from "@/data/dispatches";
@@ -9,7 +10,9 @@ const BASE_URL = "https://theportalocal.com";
 
 const CATEGORY_SLUGS = ["eat", "drink", "stay", "do", "fish", "shop"];
 
-const PORTAL_SLUGS = ["services", "rent", "beach", "maintenance"];
+const PORTAL_SLUGS = ["services", "rent", "beach", "maintenance"].filter(
+  (slug) => RENTALS_OFFERED || !RETIRED_RENTAL_SLUGS.has(slug),
+);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const categoryEntries: MetadataRoute.Sitemap = CATEGORY_SLUGS.map((slug) => ({

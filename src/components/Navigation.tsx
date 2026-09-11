@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { RENTALS_OFFERED } from "@/data/rentals-status";
 import Link from "next/link";
 import { categories } from "@/data/categories";
 import LighthouseMark from "@/components/brand/LighthouseMark";
@@ -224,6 +225,7 @@ export default function Navigation() {
               <PortalIcon name="eat" className="w-3.5 h-3.5" />
               Eat
             </Link>
+            {RENTALS_OFFERED && (
             <Link
               href="/rent"
               className={`${portalLinkClass} inline-flex items-center gap-1.5`}
@@ -232,6 +234,7 @@ export default function Navigation() {
               <PortalIcon name="cart" className="w-3.5 h-3.5" />
               Rentals
             </Link>
+            )}
             <Link
               href="/locals"
               className={`${portalLinkClass} inline-flex items-center gap-1.5`}
@@ -341,6 +344,8 @@ export default function Navigation() {
               Drive for PAL (sign up)
             </Link>
 
+            {RENTALS_OFFERED && (
+              <>
             {/* Rentals vertical */}
             <p className={sectionHeaderClass}>Rentals</p>
             <Link href="/rent" onClick={() => setMobileOpen(false)} className="flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-coral-300 hover:bg-navy-800/50 rounded-lg transition-colors">
@@ -351,6 +356,8 @@ export default function Navigation() {
               <PortalIcon name="beach" className="w-4 h-4 shrink-0" />
               Beach gear
             </Link>
+              </>
+            )}
 
             {/* Services vertical */}
             <p className={sectionHeaderClass}>Services</p>

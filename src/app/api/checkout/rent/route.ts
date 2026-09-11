@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { RENTALS_OFFERED, RENTALS_RETIRED_MESSAGE } from "@/data/rentals-status";
 import Stripe from "stripe";
 import { decodeAttribution, ATTRIBUTION_COOKIE } from "@/lib/attribution";
 
@@ -9,6 +10,9 @@ const getStripe = () => new Stripe(process.env.STRIPE_SECRET_KEY || "", {
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://theportalocal.com";
 
 export async function POST(req: NextRequest) {
+  if (!RENTALS_OFFERED) {
+    return NextResponse.json({ error: RENTALS_RETIRED_MESSAGE }, { status: 410 });
+  }
   const body = await req.json();
   const {
     name,
