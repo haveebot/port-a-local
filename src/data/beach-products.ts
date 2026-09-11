@@ -39,6 +39,13 @@ export interface BeachProduct {
    * trailer) routed correctly. Undefined = blast to all active vendors.
    */
   vendorSlugs?: readonly string[];
+  /**
+   * When true the product is hidden from the public /beach picker and
+   * rejected at checkout, but stays in the catalog so existing bookings,
+   * receipts, the rentals tool and vendor comms keep resolving its label
+   * and pricing. Flip back to undefined to relist.
+   */
+  unavailable?: boolean;
 }
 
 /**
@@ -82,8 +89,17 @@ export const BEACH_PRODUCTS: readonly BeachProduct[] = [
     palFeeCents: 5000, // $50 PAL booking fee
     smsNoun: { singular: "Beach Rig", plural: "Beach Rigs", suffix: "16-ft trailer + chairs + shade + ice chests" },
     vendorSlugs: ["tyler"],
+    // 2026-09-11: pulled from the public site — the trailer is no longer
+    // available through Tyler (operator call). Kept in the catalog for the
+    // bookings already on file.
+    unavailable: true,
   },
 ];
+
+/** Products a customer can book today — the public /beach picker + checkout gate. */
+export const PUBLIC_BEACH_PRODUCTS: readonly BeachProduct[] = BEACH_PRODUCTS.filter(
+  (p) => !p.unavailable,
+);
 
 /**
  * Add-ons — flat $25/day each. Cannot be rented individually; must be

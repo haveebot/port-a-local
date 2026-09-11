@@ -55,6 +55,12 @@ export async function POST(req: NextRequest) {
   if (!catalog) {
     return NextResponse.json({ error: "Unknown product" }, { status: 400 });
   }
+  if (catalog.unavailable) {
+    return NextResponse.json(
+      { error: "That setup is not available to book right now." },
+      { status: 400 },
+    );
+  }
 
   const days = Number(numDays);
   const actualQty = Number(qty || quantity || 1);

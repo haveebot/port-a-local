@@ -10,6 +10,7 @@ import MetaPixelEvent from "@/components/MetaPixelEvent";
 import { trackInitiateCheckout } from "@/lib/metaPixel";
 import {
   BEACH_PRODUCTS,
+  PUBLIC_BEACH_PRODUCTS,
   BEACH_ADDONS,
   dailyTotalCents,
   type BeachProduct,
@@ -279,8 +280,12 @@ export default function BeachPage() {
             <div className="bg-white rounded-2xl border border-sand-200 p-6 space-y-4">
               <h2 className="font-display text-xl font-bold text-navy-900">Choose Your Setup</h2>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {BEACH_PRODUCTS.map((p) => (
+              <div
+                className={`grid grid-cols-1 gap-3 ${
+                  PUBLIC_BEACH_PRODUCTS.length >= 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"
+                }`}
+              >
+                {PUBLIC_BEACH_PRODUCTS.map((p) => (
                   <label
                     key={p.value}
                     className={`relative flex flex-col gap-1 p-4 rounded-xl border-2 cursor-pointer transition-all ${
