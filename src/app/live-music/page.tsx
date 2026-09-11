@@ -341,9 +341,6 @@ export default function LiveMusicPage() {
             <Link href="/drink" className="px-8 py-3 rounded-xl text-sm font-semibold bg-white/10 text-sand-200 border border-white/20 hover:bg-white/20 transition-colors">
               Bars &amp; Venues
             </Link>
-            <Link href="/rent" className="px-8 py-3 rounded-xl text-sm font-semibold bg-white/10 text-sand-200 border border-white/20 hover:bg-white/20 transition-colors">
-              Rent a Cart
-            </Link>
           </div>
         </div>
       </section>

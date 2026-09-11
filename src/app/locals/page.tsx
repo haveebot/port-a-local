@@ -214,29 +214,6 @@ export default async function LocalsPage({
           })}
         </div>
 
-        {/* Cross-link to /rent — golf carts have their own pipeline. */}
-        <section className="mt-10 bg-sand-100 border border-sand-200 rounded-xl p-5 sm:p-6">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div>
-              <p className="text-[10px] font-bold tracking-widest uppercase text-coral-600 mb-1">
-                Looking for a golf cart?
-              </p>
-              <p className="font-display text-lg font-bold text-navy-900 leading-tight">
-                Reserve via PAL Carts.
-              </p>
-              <p className="text-sm text-navy-600 font-light mt-1">
-                Vetted cart vendors, $10/day reservation fee, $20/day off
-                the vendor&apos;s rate, pickup or delivery.
-              </p>
-            </div>
-            <Link
-              href="/rent"
-              className="px-5 py-3 rounded-lg btn-coral text-sm font-bold tracking-wide whitespace-nowrap"
-            >
-              Reserve a cart →
-            </Link>
-          </div>
-        </section>
 
         {/* Provider CTAs */}
         <section className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">

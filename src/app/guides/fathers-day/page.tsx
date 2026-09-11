@@ -41,11 +41,6 @@ const days: Day[] = [
     ],
     spots: [
       {
-        name: "Golf cart rental",
-        note: "Street-legal, delivered to your door",
-        url: "/rent",
-      },
-      {
         name: "Live music",
         note: "Who's playing around the island this weekend",
         url: "/live-music",
@@ -70,11 +65,6 @@ const days: Day[] = [
         name: "The jetty boat",
         note: "Day trip to San José Island",
         url: "/do/jetty-boat",
-      },
-      {
-        name: "Beach set-up",
-        note: "Chairs, umbrella, cooler — delivered to your spot",
-        url: "/beach",
       },
       {
         name: "Scarlet Lady sunset cruise",
@@ -252,24 +242,12 @@ export default function FathersDayGuide() {
           </h2>
           <div className="coral-line max-w-xs mx-auto mb-6" />
           <p className="text-lg text-navy-200 font-light max-w-xl mx-auto mb-10">
-            Book his beach set-up, golf cart, and dinner reservations through Port A Local — locally vetted, no runaround.
+            Book his dinner reservations through Port A Local. Locally vetted, no runaround.
           </p>
           <div className="flex items-center justify-center flex-wrap gap-3">
             <Link
-              href="/beach"
-              className="inline-flex items-center justify-center px-7 py-3.5 rounded-xl btn-coral text-sm font-semibold"
-            >
-              Book a Beach Set-Up
-            </Link>
-            <Link
-              href="/rent"
-              className="inline-flex items-center justify-center px-7 py-3.5 rounded-xl border border-coral-400/60 text-coral-100 hover:bg-coral-500 hover:text-white text-sm font-semibold transition-colors"
-            >
-              Reserve a Golf Cart
-            </Link>
-            <Link
               href="/eat"
-              className="inline-flex items-center justify-center px-7 py-3.5 rounded-xl border border-sand-200/30 text-sand-100 hover:border-coral-400/60 hover:text-coral-300 text-sm font-semibold transition-colors"
+              className="inline-flex items-center justify-center px-7 py-3.5 rounded-xl btn-coral text-sm font-semibold"
             >
               Find a Restaurant
             </Link>

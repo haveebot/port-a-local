@@ -961,17 +961,11 @@ export default async function EventDetailPage({
             Make a Weekend of It
           </h2>
           <p className="text-lg text-navy-200 font-light mb-8">
-            A cart to get around, a beach setup waiting between sessions, and
-            dinner spots that earn the wait.
+            Dinner spots that earn the wait, and the rest of the island in one
+            place.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Link href="/rent" className="btn-coral px-8 py-3 rounded-xl text-sm font-semibold">
-              Rent a Cart
-            </Link>
-            <Link href="/beach" className="px-8 py-3 rounded-xl text-sm font-semibold bg-white/10 text-sand-200 border border-white/20 hover:bg-white/20 transition-colors">
-              Beach Setups
-            </Link>
-            <Link href="/eat" className="px-8 py-3 rounded-xl text-sm font-semibold bg-white/10 text-sand-200 border border-white/20 hover:bg-white/20 transition-colors">
+            <Link href="/eat" className="btn-coral px-8 py-3 rounded-xl text-sm font-semibold">
               Where to Eat
             </Link>
           </div>

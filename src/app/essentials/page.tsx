@@ -46,7 +46,6 @@ const essentials: EssentialSection[] = [
       "Seatbelts required for all passengers if the cart has them.",
       "No driving on the beach — carts are for roads only.",
     ],
-    link: { label: "Rent a Cart on Port A Local", url: "/rent" },
   },
   {
     icon: "🏖️",

@@ -96,22 +96,6 @@ const ctaTiles: CtaTile[] = [
     iconSrc: "/icons/surfboard.svg",
   },
   {
-    heading: "Book the beach",
-    body: "Chairs, umbrellas, full set-up — delivered straight to your spot.",
-    buttonLabel: "Book",
-    href: "/beach",
-    bgClass: "bg-coral-500 hover:bg-coral-600",
-    iconName: "beach",
-  },
-  {
-    heading: "Reserve your cart",
-    body: "The best way to get around. Reserve and we'll deliver to you.",
-    buttonLabel: "Reserve",
-    href: "/rent",
-    bgClass: "bg-ocean-500 hover:bg-ocean-600",
-    iconName: "cart",
-  },
-  {
     heading: "Family-friendly",
     body: "Kid-approved spots, calm-water swims, easy wins for the crew.",
     buttonLabel: "Explore",
@@ -179,7 +163,7 @@ export default function SummerGuide() {
             Pro tip
           </p>
           <p className="text-base sm:text-lg text-navy-900 font-light leading-relaxed">
-            Reserve your golf cart, beach set-up, and dinner spots before you cross the ferry. Summer fills up fast — locals know.
+            Book your dinner spots and charters before you cross the ferry. Summer fills up fast, and locals know it.
           </p>
         </div>
       </section>

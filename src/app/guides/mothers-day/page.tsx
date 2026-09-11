@@ -146,7 +146,7 @@ export default function MothersDayGuide() {
             Pro tip
           </p>
           <p className="text-base sm:text-lg text-navy-900 font-light leading-relaxed">
-            Book your golf cart, beach set-up, and restaurant reservations in advance for a seamless weekend on the island.
+            Book your restaurant reservations in advance for a seamless weekend on the island.
           </p>
         </div>
       </section>
@@ -231,24 +231,12 @@ export default function MothersDayGuide() {
           </h2>
           <div className="coral-line max-w-xs mx-auto mb-6" />
           <p className="text-lg text-navy-200 font-light max-w-xl mx-auto mb-10">
-            Book her beach set-up, golf cart, and dinner reservations through Port A Local — locally vetted, no runaround.
+            Book her dinner reservations through Port A Local. Locally vetted, no runaround.
           </p>
           <div className="flex items-center justify-center flex-wrap gap-3">
             <Link
-              href="/beach"
-              className="inline-flex items-center justify-center px-7 py-3.5 rounded-xl btn-coral text-sm font-semibold"
-            >
-              Book a Beach Set-Up
-            </Link>
-            <Link
-              href="/rent"
-              className="inline-flex items-center justify-center px-7 py-3.5 rounded-xl border border-coral-400/60 text-coral-100 hover:bg-coral-500 hover:text-white text-sm font-semibold transition-colors"
-            >
-              Reserve a Golf Cart
-            </Link>
-            <Link
               href="/eat"
-              className="inline-flex items-center justify-center px-7 py-3.5 rounded-xl border border-sand-200/30 text-sand-100 hover:border-coral-400/60 hover:text-coral-300 text-sm font-semibold transition-colors"
+              className="inline-flex items-center justify-center px-7 py-3.5 rounded-xl btn-coral text-sm font-semibold"
             >
               Find a Restaurant
             </Link>

@@ -41,22 +41,10 @@ const days: Day[] = [
     date: "July 3",
     tagline: "Roll in. Beat the rush.",
     body: [
-      "Get a jump on the busiest weekend of the summer. Pick up a street-legal golf cart now so you can skip the holiday parking circus for three days straight, and lock in your beach set-up before the weekend sells it out.",
+      "Get a jump on the busiest weekend of the summer. Pick up a street-legal golf cart now so you can skip the holiday parking circus for three days straight.",
       "Then ease into the long weekend the Port A way — chase the live music. The island's stages are loaded all weekend: Diamond's Edge and Five Card Draw at Treasure Island, Kin Faux at Sip Yard, the Clark Bros. at the Salty Dog, the Dunebillies at Roosevelt's, and more.",
     ],
     spots: [
-      {
-        name: "Golf cart rental",
-        note: "Street-legal, delivered to your door — reserve before the weekend sells out",
-        url: "/rent",
-        linkLabel: "Reserve →",
-      },
-      {
-        name: "Beach set-up",
-        note: "Chairs, umbrella, cooler — delivered to your spot on the sand",
-        url: "/beach",
-        linkLabel: "Book →",
-      },
       {
         name: "Live music tonight",
         note: "Who's playing where across the island this weekend",
@@ -96,12 +84,6 @@ const days: Day[] = [
         name: "4th of July Freedom Crawl 250",
         note: "A holiday crawl making the rounds around town",
       },
-      {
-        name: "Beach set-up",
-        note: "Make a beach day of it — delivered and ready when you arrive",
-        url: "/beach",
-        linkLabel: "Book →",
-      },
     ],
   },
   {
@@ -118,12 +100,6 @@ const days: Day[] = [
         note: "Sun, July 5 · 2-hour oyster-farm cruise · prosecco, wine pairing & fresh shucked oysters · seating is limited",
         url: "https://scarletladydolphincruise.com/sip-and-shuck-oyster-cruise/",
         linkLabel: "Reserve a seat →",
-      },
-      {
-        name: "One more beach day",
-        note: "Keep the cart, book the chairs, soak up the last of the long weekend",
-        url: "/beach",
-        linkLabel: "Book →",
       },
     ],
   },
@@ -197,26 +173,6 @@ export default function FourthOfJulyGuide() {
         </div>
       </section>
 
-      {/* Pro tip strip */}
-      <section className="py-10 bg-coral-50 border-b border-coral-100">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-          <p className="text-xs sm:text-sm text-coral-700 uppercase tracking-[0.25em] font-bold mb-3">
-            Book ahead
-          </p>
-          <p className="text-base sm:text-lg text-navy-900 font-light leading-relaxed">
-            Golf carts and beach set-ups are the first things to go on the island&apos;s
-            busiest weekend of the year. Reserve your{" "}
-            <Link href="/rent" className="text-coral-600 font-medium hover:underline">
-              cart
-            </Link>{" "}
-            and{" "}
-            <Link href="/beach" className="text-coral-600 font-medium hover:underline">
-              beach set-up
-            </Link>{" "}
-            now &mdash; they will sell out before you get here.
-          </p>
-        </div>
-      </section>
 
       {/* Day-by-day */}
       {days.map((day, idx) => (
@@ -337,25 +293,13 @@ export default function FourthOfJulyGuide() {
           </h2>
           <div className="coral-line max-w-xs mx-auto mb-6" />
           <p className="text-lg text-navy-200 font-light max-w-xl mx-auto mb-10">
-            Lock in your golf cart and beach set-up through Port A Local before the
-            holiday crowd does &mdash; locally vetted, no runaround.
+            Plan the weekend through Port A Local before the holiday crowd does.
+            Locally vetted, no runaround.
           </p>
           <div className="flex items-center justify-center flex-wrap gap-3">
             <Link
-              href="/rent"
-              className="inline-flex items-center justify-center px-7 py-3.5 rounded-xl btn-coral text-sm font-semibold"
-            >
-              Reserve a Golf Cart
-            </Link>
-            <Link
-              href="/beach"
-              className="inline-flex items-center justify-center px-7 py-3.5 rounded-xl border border-coral-400/60 text-coral-100 hover:bg-coral-500 hover:text-white text-sm font-semibold transition-colors"
-            >
-              Book a Beach Set-Up
-            </Link>
-            <Link
               href="/live-music"
-              className="inline-flex items-center justify-center px-7 py-3.5 rounded-xl border border-sand-200/30 text-sand-100 hover:border-coral-400/60 hover:text-coral-300 text-sm font-semibold transition-colors"
+              className="inline-flex items-center justify-center px-7 py-3.5 rounded-xl btn-coral text-sm font-semibold"
             >
               See Live Music
             </Link>
