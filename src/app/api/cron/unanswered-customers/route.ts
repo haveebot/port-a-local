@@ -28,6 +28,13 @@ async function ensureSchema(): Promise<void> {
       alert_count INTEGER NOT NULL DEFAULT 1
     );
   `;
+  // Operator resolution marker: set when the customer was answered on a
+  // channel this detector can't see (email, phone call). Suppresses
+  // re-alerts for that inbound only — a newer inbound re-opens the case.
+  await sql`
+    ALTER TABLE unanswered_customer_alerts
+    ADD COLUMN IF NOT EXISTS resolved_at TIMESTAMPTZ
+  `;
   _schemaReady = true;
 }
 
@@ -77,7 +84,7 @@ export async function GET(req: Request) {
     const due: UnansweredCustomer[] = [];
     for (const c of waiting) {
       const { rows } = await sql`
-        SELECT last_inbound_at, alerted_at FROM unanswered_customer_alerts
+        SELECT last_inbound_at, alerted_at, resolved_at FROM unanswered_customer_alerts
         WHERE phone = ${c.phone}
       `;
       if (rows.length === 0) {
@@ -85,6 +92,11 @@ export async function GET(req: Request) {
         continue;
       }
       const prevInbound = new Date(rows[0].last_inbound_at as Date).getTime();
+      const resolvedAt = rows[0].resolved_at
+        ? new Date(rows[0].resolved_at as Date).getTime()
+        : 0;
+      // Answered off-channel (email/phone) after this inbound → stay quiet.
+      if (resolvedAt >= new Date(c.lastInboundAt).getTime()) continue;
       const prevAlert = new Date(rows[0].alerted_at as Date).getTime();
       const isNewer = new Date(c.lastInboundAt).getTime() > prevInbound;
       const staleEnough = Date.now() - prevAlert >= REALERT_HOURS * 3_600_000;
