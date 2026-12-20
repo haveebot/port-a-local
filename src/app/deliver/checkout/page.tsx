@@ -2,13 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import LighthouseMark from "@/components/brand/LighthouseMark";
 import CheckoutClient from "./CheckoutClient";
+import ServicesRetired from "@/components/ServicesRetired";
+import { SERVICES_OFFERED, SERVICES_RETIRED_METADATA } from "@/data/services-status";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {
-  title: "Checkout — PAL Delivery",
-};
+export const metadata: Metadata = !SERVICES_OFFERED
+  ? SERVICES_RETIRED_METADATA
+  : {
+      title: "Checkout — PAL Delivery",
+    };
 
 export default function CheckoutPage() {
+  if (!SERVICES_OFFERED) return <ServicesRetired />;
+
   return (
     <main className="min-h-screen bg-sand-50">
       <header className="bg-navy-900 text-sand-100 border-b border-coral-500/20">

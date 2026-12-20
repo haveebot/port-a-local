@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { mirrorCartVendorSignup } from "@/lib/vendorPipelineDispatch";
 import { sendPalEmail } from "@/lib/palEmail";
+import { servicesRetired } from "@/lib/servicesRetired";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -30,6 +31,9 @@ interface VendorBody {
  * is the inbox-as-CRM. Add a `cart_vendors` table when volume justifies.
  */
 export async function POST(req: NextRequest) {
+  const retired = servicesRetired();
+  if (retired) return retired;
+
   let body: VendorBody;
   try {
     body = (await req.json()) as VendorBody;

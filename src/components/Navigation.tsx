@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { RENTALS_OFFERED } from "@/data/rentals-status";
+import { SERVICES_OFFERED } from "@/data/services-status";
 import Link from "next/link";
 import { categories } from "@/data/categories";
 import LighthouseMark from "@/components/brand/LighthouseMark";
@@ -220,7 +221,7 @@ export default function Navigation() {
             <Link
               href="/deliver"
               className={`${eatPillClass} inline-flex items-center gap-1.5`}
-              title="Eat — every restaurant on the island, order through PAL where we deliver"
+              title={SERVICES_OFFERED ? "Eat — every restaurant on the island, order through PAL where we deliver" : "Eat: every restaurant on the island"}
             >
               <PortalIcon name="eat" className="w-3.5 h-3.5" />
               Eat
@@ -236,9 +237,9 @@ export default function Navigation() {
             </Link>
             )}
             <Link
-              href="/locals"
+              href={SERVICES_OFFERED ? "/locals" : "/services"}
               className={`${portalLinkClass} inline-flex items-center gap-1.5`}
-              title="PAL Services — hire locals for photography, captains, cleaning, errands"
+              title={SERVICES_OFFERED ? "PAL Services — hire locals for photography, captains, cleaning, errands" : "Local service companies"}
             >
               <PortalIcon name="services" className="w-3.5 h-3.5" />
               Services
@@ -246,6 +247,7 @@ export default function Navigation() {
 
             {/* Runner home — for active runners. Page redirects unsigned-in
                 visitors to /lookup so it's harmless for non-runners. */}
+            {SERVICES_OFFERED && (
             <Link
               href="/deliver/driver"
               title="Runner home — your driver dashboard"
@@ -253,6 +255,7 @@ export default function Navigation() {
             >
               Runner →
             </Link>
+            )}
           </div>
 
           {/* Mobile toggle */}
@@ -329,6 +332,8 @@ export default function Navigation() {
             <p className={sectionHeaderClass}>My Trip</p>
             <Link href="/my-trip" onClick={() => setMobileOpen(false)} className={`${mobileLinkClass} flex items-center gap-2`}><PortalIcon name="mytrip" className="w-4 h-4 text-coral-400 shrink-0" /> Saved Spots</Link>
 
+            {SERVICES_OFFERED && (
+              <>
             {/* Delivery vertical */}
             <p className={sectionHeaderClass}>Delivery</p>
             <Link href="/deliver" onClick={() => setMobileOpen(false)} className="flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-coral-300 hover:bg-navy-800/50 rounded-lg transition-colors">
@@ -343,6 +348,8 @@ export default function Navigation() {
               <PortalIcon name="services" className="w-4 h-4 text-coral-400 shrink-0" />
               Drive for PAL (sign up)
             </Link>
+              </>
+            )}
 
             {RENTALS_OFFERED && (
               <>
@@ -359,6 +366,8 @@ export default function Navigation() {
               </>
             )}
 
+            {SERVICES_OFFERED && (
+              <>
             {/* Services vertical */}
             <p className={sectionHeaderClass}>Services</p>
             <Link href="/locals" onClick={() => setMobileOpen(false)} className="flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-coral-300 hover:bg-navy-800/50 rounded-lg transition-colors">
@@ -377,6 +386,8 @@ export default function Navigation() {
               <PortalIcon name="services" className="w-4 h-4 text-coral-400 shrink-0" />
               List on PAL
             </Link>
+              </>
+            )}
           </div>
         )}
       </div>

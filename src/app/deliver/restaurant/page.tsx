@@ -5,15 +5,19 @@ import Footer from "@/components/Footer";
 import LighthouseMark from "@/components/brand/LighthouseMark";
 import { getLeaderboard } from "@/data/delivery-store";
 import RestaurantSignupForm from "./RestaurantSignupForm";
+import ServicesRetired from "@/components/ServicesRetired";
+import { SERVICES_OFFERED, SERVICES_RETIRED_METADATA } from "@/data/services-status";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "Apply — PAL Delivery Restaurant Pipeline",
-  description:
-    "Local restaurant in Port Aransas? PAL handles delivery, our drivers pick up, you keep your full menu price on every order. Free to apply, never a commission, no subscription.",
-};
+export const metadata: Metadata = !SERVICES_OFFERED
+  ? SERVICES_RETIRED_METADATA
+  : {
+      title: "Apply — PAL Delivery Restaurant Pipeline",
+      description:
+        "Local restaurant in Port Aransas? PAL handles delivery, our drivers pick up, you keep your full menu price on every order. Free to apply, never a commission, no subscription.",
+    };
 
 function fmt(cents: number) {
   return `$${(cents / 100).toFixed(2)}`;
@@ -35,6 +39,8 @@ function fmt(cents: number) {
  * strip — agnostic stats only (no specific restaurant logos).
  */
 export default async function RestaurantSignupPage() {
+  if (!SERVICES_OFFERED) return <ServicesRetired />;
+
   const board = await getLeaderboard();
 
   return (

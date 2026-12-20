@@ -1,5 +1,6 @@
 import Navigation from "@/components/Navigation";
 import { RENTALS_OFFERED, RETIRED_RENTAL_HREFS } from "@/data/rentals-status";
+import { SERVICES_OFFERED, RETIRED_SERVICE_HREFS } from "@/data/services-status";
 import BusinessCard from "@/components/BusinessCard";
 import Footer from "@/components/Footer";
 import { getBusinessesByCategory } from "@/data/businesses";
@@ -10,7 +11,9 @@ import PortalIcon, { type PortalIconName } from "@/components/brand/PortalIcon";
 export const metadata: Metadata = {
   title: "Services — Port A Local | Port Aransas, TX",
   description:
-    RENTALS_OFFERED
+    !SERVICES_OFFERED
+      ? "Every local service provider in Port Aransas, vetted and approved. Call them direct."
+      : RENTALS_OFFERED
       ? "Book golf cart rentals, beach setups & maintenance directly through Port A Local. Plus every local service provider on the island — vetted and approved."
       : "Book maintenance directly through Port A Local. Plus every local service provider on the island, vetted and approved.",
 };
@@ -56,7 +59,11 @@ const ALL_PORTALS: Array<{
   },
 ];
 
-const PORTALS = ALL_PORTALS.filter((p) => RENTALS_OFFERED || !RETIRED_RENTAL_HREFS.has(p.href));
+const PORTALS = ALL_PORTALS.filter(
+  (p) =>
+    (RENTALS_OFFERED || !RETIRED_RENTAL_HREFS.has(p.href)) &&
+    (SERVICES_OFFERED || !RETIRED_SERVICE_HREFS.has(p.href)),
+);
 
 export default function ServicesPage() {
   const businesses = getBusinessesByCategory("services");
@@ -77,12 +84,15 @@ export default function ServicesPage() {
             </h1>
           </div>
           <p className="text-lg text-navy-200 mt-2 max-w-2xl font-light">
-            Book direct through Port A Local or browse every local service provider on the island. Either way, you&apos;re covered.
+            {PORTALS.length > 0
+              ? "Book direct through Port A Local or browse every local service provider on the island. Either way, you're covered."
+              : "Local service providers on the island, vetted and approved. Call them direct."}
           </p>
         </div>
       </section>
 
       {/* Book Direct — PAL Portals */}
+      {PORTALS.length > 0 && (
       <section className="py-16 bg-sand-50 relative">
         <div className="absolute top-0 left-0 right-0 coral-line" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -126,6 +136,7 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* Divider */}
       <div className="bg-navy-900 border-y border-navy-800 py-8">

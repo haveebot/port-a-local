@@ -4,16 +4,22 @@ import { Suspense } from "react";
 import LighthouseMark from "@/components/brand/LighthouseMark";
 import LocalsBetaBanner from "@/components/locals/LocalsBetaBanner";
 import InquiryForm from "./InquiryForm";
+import ServicesRetired from "@/components/ServicesRetired";
+import { SERVICES_OFFERED, SERVICES_RETIRED_METADATA } from "@/data/services-status";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Tell us what you need — PAL Locals",
-  description:
-    "Don't see what you're looking for in PAL Locals? Drop us a quick note. We'll find the right local for the job.",
-};
+export const metadata: Metadata = !SERVICES_OFFERED
+  ? SERVICES_RETIRED_METADATA
+  : {
+      title: "Tell us what you need — PAL Locals",
+      description:
+        "Don't see what you're looking for in PAL Locals? Drop us a quick note. We'll find the right local for the job.",
+    };
 
 export default function InquiryPage() {
+  if (!SERVICES_OFFERED) return <ServicesRetired />;
+
   return (
     <main className="min-h-screen bg-sand-50">
       <LocalsBetaBanner />

@@ -1,5 +1,6 @@
 "use client";
 
+import { SERVICES_OFFERED } from "@/data/services-status";
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { gullyFuse, gullyItems, getGullyHref } from "@/lib/gullySearch";
@@ -404,7 +405,11 @@ export default function GullyContent({ trendingSlot }: GullyContentProps) {
                   item.type === "delivery-vendor"
                 ) {
                   const label =
-                    item.type === "portal" ? "PAL" : "PAL Delivery";
+                    item.type === "portal"
+                      ? "PAL"
+                      : SERVICES_OFFERED
+                        ? "PAL Delivery"
+                        : "Eat";
                   return (
                     <Link
                       key={`${item.type}-${item.slug}`}

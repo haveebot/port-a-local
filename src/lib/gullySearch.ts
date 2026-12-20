@@ -1,5 +1,6 @@
 import Fuse from "fuse.js";
 import { RENTALS_OFFERED, RETIRED_RENTAL_SLUGS } from "@/data/rentals-status";
+import { SERVICES_OFFERED, RETIRED_SERVICE_SLUGS } from "@/data/services-status";
 import { businesses, type Business } from "@/data/businesses";
 import { stories } from "@/data/stories";
 import { dispatches } from "@/data/dispatches";
@@ -118,7 +119,10 @@ export interface GullyItem {
   href?: string;
 }
 
-const businessItems: GullyItem[] = businesses.map((b) => ({
+const businessItems: GullyItem[] = businesses
+  // The one beach listing is our own cabana rental, retired with the rest; it has no page.
+  .filter((b) => RENTALS_OFFERED || b.category !== "beach")
+  .map((b) => ({
   type: "business" as const,
   slug: b.slug,
   name: b.name,
@@ -181,27 +185,40 @@ const archiveItems: GullyItem[] = archivePhotos.map((p) => ({
  * portal landing pages.
  */
 const allPortalItems: GullyItem[] = [
-  {
-    type: "portal" as const,
-    slug: "deliver",
-    name: "PAL Delivery",
-    tagline: "Local food + convenience runs to your beach house",
-    description:
-      "Order from real Port Aransas restaurants and convenience stores. Local runners pick up and deliver. SMS at every step. Tip 100% to runner.",
-    tags: [
-      "delivery",
-      "deliveries",
-      "food",
-      "restaurants",
-      "convenience",
-      "order",
-      "to-go",
-      "runner",
-    ],
-    category: "delivery",
-    icon: "🍽️",
-    href: "/deliver",
-  },
+  SERVICES_OFFERED
+    ? {
+        type: "portal" as const,
+        slug: "deliver",
+        name: "PAL Delivery",
+        tagline: "Local food + convenience runs to your beach house",
+        description:
+          "Order from real Port Aransas restaurants and convenience stores. Local runners pick up and deliver. SMS at every step. Tip 100% to runner.",
+        tags: [
+          "delivery",
+          "deliveries",
+          "food",
+          "restaurants",
+          "convenience",
+          "order",
+          "to-go",
+          "runner",
+        ],
+        category: "delivery",
+        icon: "🍽️",
+        href: "/deliver",
+      }
+    : {
+        type: "portal" as const,
+        slug: "deliver",
+        name: "Where to eat",
+        tagline: "Every restaurant on the island, with menus and phone numbers",
+        description:
+          "The Port Aransas food index: 40+ kitchens, menus, addresses and phone numbers. Call direct or walk in.",
+        tags: ["food", "restaurants", "eat", "menus", "to-go", "takeout"],
+        category: "eat",
+        icon: "🍽️",
+        href: "/deliver",
+      },
   {
     type: "portal" as const,
     slug: "deliver-runners",
@@ -342,7 +359,9 @@ const allPortalItems: GullyItem[] = [
 ];
 
 const portalItems: GullyItem[] = allPortalItems.filter(
-  (p) => RENTALS_OFFERED || !RETIRED_RENTAL_SLUGS.has(p.slug),
+  (p) =>
+    (RENTALS_OFFERED || !RETIRED_RENTAL_SLUGS.has(p.slug)) &&
+    (SERVICES_OFFERED || !RETIRED_SERVICE_SLUGS.has(p.slug)),
 );
 
 /**
@@ -484,12 +503,11 @@ const deliveryVendorItems: GullyItem[] = RESTAURANTS.filter(
   description: r.shortDescription,
   tags: [
     ...r.cuisineTags.map((t) => t.toLowerCase()),
-    "delivery",
-    "deliveries",
+    ...(SERVICES_OFFERED ? ["delivery", "deliveries"] : []),
     r.kind === "store" ? "convenience" : "restaurant",
     r.kind === "store" ? "essentials" : "food",
   ],
-  category: "delivery",
+  category: SERVICES_OFFERED ? "delivery" : "eat",
   icon: r.kind === "store" ? "🛒" : "🍽️",
   href: `/deliver/${r.slug}`,
 }));

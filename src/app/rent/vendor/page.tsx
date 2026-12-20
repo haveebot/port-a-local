@@ -4,14 +4,18 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import LighthouseMark from "@/components/brand/LighthouseMark";
 import VendorSignupForm from "./VendorSignupForm";
+import ServicesRetired from "@/components/ServicesRetired";
+import { SERVICES_OFFERED, SERVICES_RETIRED_METADATA } from "@/data/services-status";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Apply — PAL Carts Vendor Pipeline",
-  description:
-    "Local cart-rental operation in Port Aransas? PAL sends pre-booked renters straight to you — free to apply, no subscription, no commission. We collect a small reservation fee from the customer. You keep 100% of your rate.",
-};
+export const metadata: Metadata = !SERVICES_OFFERED
+  ? SERVICES_RETIRED_METADATA
+  : {
+      title: "Apply — PAL Carts Vendor Pipeline",
+      description:
+        "Local cart-rental operation in Port Aransas? PAL sends pre-booked renters straight to you — free to apply, no subscription, no commission. We collect a small reservation fee from the customer. You keep 100% of your rate.",
+    };
 
 /**
  * `/rent/vendor` — golf cart vendor signup page.
@@ -28,6 +32,8 @@ export const metadata: Metadata = {
  * Wheelhouse mirror; no DB persistence in v1).
  */
 export default function VendorSignupPage() {
+  if (!SERVICES_OFFERED) return <ServicesRetired />;
+
   return (
     <main className="min-h-screen">
       <Navigation />

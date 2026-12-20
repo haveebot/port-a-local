@@ -12,6 +12,7 @@ import {
 import { getFoodSpotBySlug } from "@/data/restaurant-encyclopedia";
 import RestaurantOrderClient from "./RestaurantOrderClient";
 import CallDirectView from "./CallDirectView";
+import { SERVICES_OFFERED } from "@/data/services-status";
 
 export const dynamic = "force-dynamic";
 
@@ -21,7 +22,7 @@ export async function generateMetadata({
   params: Promise<{ restaurant: string }>;
 }): Promise<Metadata> {
   const { restaurant } = await params;
-  const r = getRestaurant(restaurant);
+  const r = SERVICES_OFFERED ? getRestaurant(restaurant) : undefined;
   if (r) {
     return {
       title: `${r.name} — delivery from PAL`,
@@ -45,14 +46,14 @@ export default async function RestaurantPage({
   params: Promise<{ restaurant: string }>;
 }) {
   const { restaurant: slug } = await params;
-  const r = getRestaurant(slug);
+  const r = SERVICES_OFFERED ? getRestaurant(slug) : undefined;
 
   // Two paths:
   //   1) PAL-delivery restaurant — full order flow (existing behavior)
-  //   2) Call-direct spot from the /eat encyclopedia — info-only view
+  //   2) Call-direct or reservations spot from the /eat encyclopedia — info-only view
   if (!r) {
     const spot = getFoodSpotBySlug(slug);
-    if (spot && spot.state === "call-direct") {
+    if (spot && spot.state !== "pal-delivery") {
       return <CallDirectView spot={spot} />;
     }
     notFound();

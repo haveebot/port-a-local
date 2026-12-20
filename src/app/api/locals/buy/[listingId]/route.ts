@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 import { getListingById } from "@/data/locals-listings";
+import { servicesRetired } from "@/lib/servicesRetired";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -42,6 +43,9 @@ export async function POST(
   req: NextRequest,
   { params }: { params: Promise<{ listingId: string }> },
 ) {
+  const retired = servicesRetired();
+  if (retired) return retired;
+
   const { listingId } = await params;
   const listing = getListingById(listingId);
   if (!listing) {

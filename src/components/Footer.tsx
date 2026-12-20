@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { RENTALS_OFFERED } from "@/data/rentals-status";
+import { SERVICES_OFFERED } from "@/data/services-status";
 import { categories } from "@/data/categories";
 import LighthouseMark from "@/components/brand/LighthouseMark";
 import PortalIcon, { type PortalIconName } from "@/components/brand/PortalIcon";
@@ -102,6 +103,7 @@ export default function Footer() {
                   <PortalIcon name="eat" className="w-3.5 h-3.5 text-coral-400 shrink-0" /> Eat
                 </Link>
               </li>
+              {SERVICES_OFFERED && (
               <li>
                 <Link
                   href="/deliver/runners"
@@ -110,6 +112,8 @@ export default function Footer() {
                   <PortalIcon name="services" className="w-3.5 h-3.5 text-coral-400 shrink-0" /> Drive for PAL
                 </Link>
               </li>
+              )}
+              {SERVICES_OFFERED && (
               <li>
                 <Link
                   href="/locals"
@@ -118,6 +122,8 @@ export default function Footer() {
                   <PortalIcon name="services" className="w-3.5 h-3.5 text-coral-400 shrink-0" /> Locals (rent + hire)
                 </Link>
               </li>
+              )}
+              {SERVICES_OFFERED && (
               <li>
                 <Link
                   href="/locals/offer"
@@ -126,6 +132,7 @@ export default function Footer() {
                   <PortalIcon name="services" className="w-3.5 h-3.5 text-coral-400 shrink-0" /> List on Locals
                 </Link>
               </li>
+              )}
               {RENTALS_OFFERED && (
               <li>
                 <Link
@@ -146,6 +153,7 @@ export default function Footer() {
                 </Link>
               </li>
               )}
+              {SERVICES_OFFERED && (
               <li>
                 <Link
                   href="/maintenance"
@@ -154,6 +162,8 @@ export default function Footer() {
                   <PortalIcon name="maintenance" className="w-3.5 h-3.5 text-coral-400 shrink-0" /> Maintenance
                 </Link>
               </li>
+              )}
+              {SERVICES_OFFERED && (
               <li>
                 <Link
                   href="/housekeeping"
@@ -162,6 +172,7 @@ export default function Footer() {
                   <PortalIcon name="services" className="w-3.5 h-3.5 text-coral-400 shrink-0" /> Housekeeping
                 </Link>
               </li>
+              )}
             </ul>
           </div>
 

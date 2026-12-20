@@ -7,6 +7,7 @@ import {
   setHousekeepingStripeSession,
   formatUSD,
 } from "@/data/housekeeping-store";
+import { servicesRetired } from "@/lib/servicesRetired";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -37,6 +38,9 @@ function getStripe(): Stripe {
  * to nearest 0.5 hr).
  */
 export async function POST(req: NextRequest) {
+  const retired = servicesRetired();
+  if (retired) return retired;
+
   let body: {
     customerName?: string;
     customerPhone?: string;

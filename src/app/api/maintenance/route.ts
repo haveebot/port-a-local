@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { emailLayout } from "@/lib/emailLayout";
 import { sendSms, sendConsumerSms } from "@/lib/twilioSms";
 import { sendPalEmail } from "@/lib/palEmail";
+import { servicesRetired } from "@/lib/servicesRetired";
 
 const JOHN_PHONE = process.env.JOHN_BROWN_PHONE || "(361) 455-8606";
 const ADMIN_PHONE = process.env.ADMIN_PHONE || "";
@@ -42,6 +43,9 @@ async function sendEmail(to: string, subject: string, html: string) {
 }
 
 export async function POST(req: NextRequest) {
+  const retired = servicesRetired();
+  if (retired) return retired;
+
   const body = await req.json();
   const { name, phone, email, address, serviceType, description, urgency, contactPref, smsConsent } = body;
 

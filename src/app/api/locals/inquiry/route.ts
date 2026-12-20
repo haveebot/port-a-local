@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { CATEGORIES, type LocalsCategory } from "@/data/locals-types";
 import { mirrorLocalsInquiryToWheelhouse } from "@/lib/localsDispatch";
 import { sendPalEmail } from "@/lib/palEmail";
+import { servicesRetired } from "@/lib/servicesRetired";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -22,6 +23,9 @@ interface InquiryBody {
  * pinned PAL Locals Wheelhouse thread for ops visibility.
  */
 export async function POST(req: NextRequest) {
+  const retired = servicesRetired();
+  if (retired) return retired;
+
   let body: InquiryBody;
   try {
     body = (await req.json()) as InquiryBody;

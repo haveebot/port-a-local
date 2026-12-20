@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
+import { servicesRetired } from "@/lib/servicesRetired";
 
 const getStripe = () => new Stripe(process.env.STRIPE_SECRET_KEY || "", {
   apiVersion: "2026-03-25.dahlia",
@@ -10,6 +11,9 @@ const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://theportalocal.com";
 const DISPATCH_FEE = 20; // $20 priority dispatch fee
 
 export async function POST(req: NextRequest) {
+  const retired = servicesRetired();
+  if (retired) return retired;
+
   const body = await req.json();
   const { name, phone, email, address, serviceType, description, urgency, contactPref, smsConsent } = body;
 
