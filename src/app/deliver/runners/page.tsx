@@ -4,21 +4,27 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { getLeaderboard } from "@/data/delivery-store";
 import { getLocalEarnings, fmtUsd } from "@/data/local-earnings";
+import ServicesRetired from "@/components/ServicesRetired";
+import { SERVICES_OFFERED, SERVICES_RETIRED_METADATA } from "@/data/services-status";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 60; // public page; cache 60s to soften DB hits
 
-export const metadata: Metadata = {
-  title: "Drive for PAL — Runner Leaderboard",
-  description:
-    "PAL Delivery is run by locals making real money on their own schedule. See what runners are earning this week — and apply to drive.",
-};
+export const metadata: Metadata = !SERVICES_OFFERED
+  ? SERVICES_RETIRED_METADATA
+  : {
+      title: "Drive for PAL — Runner Leaderboard",
+      description:
+        "PAL Delivery is run by locals making real money on their own schedule. See what runners are earning this week — and apply to drive.",
+    };
 
 function fmt(cents: number) {
   return `$${(cents / 100).toFixed(2)}`;
 }
 
 export default async function RunnersLeaderboardPage() {
+  if (!SERVICES_OFFERED) return <ServicesRetired />;
+
   const [board, earnings] = await Promise.all([
     getLeaderboard(),
     getLocalEarnings(),

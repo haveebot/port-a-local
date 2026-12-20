@@ -2,6 +2,7 @@ import Link from "next/link";
 import LighthouseMark from "@/components/brand/LighthouseMark";
 import type { FoodSpot } from "@/data/restaurant-encyclopedia";
 import { selectBestMenu } from "@/data/restaurant-menus-scraped";
+import { SERVICES_OFFERED } from "@/data/services-status";
 
 /**
  * Detail view for a restaurant in the encyclopedia that PAL doesn't yet
@@ -14,12 +15,9 @@ import { selectBestMenu } from "@/data/restaurant-menus-scraped";
  */
 export default function CallDirectView({ spot }: { spot: FoodSpot }) {
   const business = spot.business;
-  if (!business) {
-    // Shouldn't happen for call-direct state, but type-narrow defensively
-    return null;
-  }
+  // Delivery-only spots (Dairy Queen, Lowe's Market) have no businesses.ts row: show what the spot has.
   // Prefer scraped menu when richer than the curated /eat highlights
-  const menuChoice = selectBestMenu(spot.slug, business.menu);
+  const menuChoice = selectBestMenu(spot.slug, business?.menu);
   const menu = menuChoice?.menu ?? [];
   const totalItems = menu.reduce((sum, sec) => sum + sec.items.length, 0);
   const menuNote = menuChoice?.note;
@@ -53,9 +51,9 @@ export default function CallDirectView({ spot }: { spot: FoodSpot }) {
               <h1 className="font-display text-2xl sm:text-3xl font-bold text-navy-900">
                 {spot.name}
               </h1>
-              {business.tagline && (
+              {spot.tagline && (
                 <p className="text-sm text-navy-600 font-light mt-1 max-w-2xl italic">
-                  {business.tagline}
+                  {spot.tagline}
                 </p>
               )}
             </div>
@@ -76,12 +74,20 @@ export default function CallDirectView({ spot }: { spot: FoodSpot }) {
         {/* CTA strip — phone + website */}
         <section className="bg-navy-900 text-sand-50 rounded-2xl p-6 sm:p-7">
           <p className="text-[10px] font-bold tracking-widest uppercase text-coral-300 mb-3">
-            We don&apos;t deliver from here yet
+            {SERVICES_OFFERED
+              ? "We don't deliver from here yet"
+              : isReservations
+                ? "Book a table"
+                : "Order direct"}
           </p>
           <p className="text-sand-100 leading-relaxed mb-4">
-            Call ahead, swing by, or order through their site. PAL&apos;s
-            working on bringing them onto delivery — until then, here&apos;s
-            how to reach them.
+            {SERVICES_OFFERED
+              ? "Call ahead, swing by, or order through their site. PAL's working on bringing them onto delivery — until then, here's how to reach them."
+              : isReservations
+                ? "Call ahead or use their site. Here's how to reach them."
+                : spot.website
+                  ? "Call ahead, swing by, or order through their site. Here's how to reach them."
+                  : "Call ahead or swing by. Here's how to reach them."}
           </p>
           <div className="flex flex-wrap gap-3">
             {spot.phone && (
@@ -106,7 +112,7 @@ export default function CallDirectView({ spot }: { spot: FoodSpot }) {
         </section>
 
         {/* Description */}
-        {business.description && (
+        {business?.description && (
           <section className="bg-white border border-sand-200 rounded-xl p-6">
             <p className="text-sm text-navy-700 leading-relaxed">
               {business.description}
@@ -166,8 +172,9 @@ export default function CallDirectView({ spot }: { spot: FoodSpot }) {
         ) : (
           <section className="bg-white border border-sand-200 rounded-xl p-6">
             <p className="text-sm text-navy-600 italic">
-              No menu on file yet. Call them direct or check their site for
-              what&apos;s being served.
+              {spot.website
+                ? "No menu on file yet. Call them direct or check their site for what's being served."
+                : "No menu on file yet. Call them for what's being served."}
             </p>
           </section>
         )}
@@ -207,6 +214,7 @@ export default function CallDirectView({ spot }: { spot: FoodSpot }) {
         </section>
 
         {/* Want this on PAL delivery? */}
+        {SERVICES_OFFERED && (
         <section className="bg-emerald-50 border border-emerald-300 rounded-xl p-6">
           <p className="text-[10px] font-bold tracking-widest uppercase text-emerald-700 mb-2">
             Want this on PAL delivery?
@@ -223,6 +231,7 @@ export default function CallDirectView({ spot }: { spot: FoodSpot }) {
             Email us — we&apos;ll work on it →
           </a>
         </section>
+        )}
       </div>
     </main>
   );

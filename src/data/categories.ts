@@ -51,6 +51,18 @@ export const categories: Category[] = [
   },
 ];
 
+/**
+ * The /services directory's listings use this. It isn't in `categories`, which drives the nav
+ * and homepage tiles, so every /services/<slug> page used to answer 404 (fixed 2026-12-20).
+ */
+const SERVICES_CATEGORY: Category = {
+  slug: "services",
+  name: "Services",
+  description: "Local service companies on the island, vetted by locals",
+  icon: "🔧",
+  color: "bg-seafoam-500",
+};
+
 export function getCategoryBySlug(slug: string): Category | undefined {
-  return categories.find((c) => c.slug === slug);
+  return [...categories, SERVICES_CATEGORY].find((c) => c.slug === slug);
 }

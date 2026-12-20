@@ -5,6 +5,7 @@ import {
   getDriverByPhone,
 } from "@/data/delivery-store";
 import { sendPalEmail } from "@/lib/palEmail";
+import { servicesRetired } from "@/lib/servicesRetired";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -43,6 +44,9 @@ interface RunnerSignup {
  * + payouts setup) so they're ready to go.
  */
 export async function POST(req: NextRequest) {
+  const retired = servicesRetired();
+  if (retired) return retired;
+
   let body: RunnerSignup;
   try {
     body = (await req.json()) as RunnerSignup;

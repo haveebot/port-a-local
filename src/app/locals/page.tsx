@@ -11,20 +11,26 @@ import {
 } from "@/data/locals-listings";
 import LocalsBetaBanner from "@/components/locals/LocalsBetaBanner";
 import BuyNowButton from "./BuyNowButton";
+import ServicesRetired from "@/components/ServicesRetired";
+import { SERVICES_OFFERED, SERVICES_RETIRED_METADATA } from "@/data/services-status";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Locals — rent, hire, and buy from Port Aransas locals",
-  description:
-    "Rent gear, hire skills, or buy goods from people who actually live here. Beach gear, watercraft, photographers, captains, crafts, art, baked goods — Port Aransas locals offering what they have, what they do, and what they make.",
-};
+export const metadata: Metadata = !SERVICES_OFFERED
+  ? SERVICES_RETIRED_METADATA
+  : {
+      title: "Locals — rent, hire, and buy from Port Aransas locals",
+      description:
+        "Rent gear, hire skills, or buy goods from people who actually live here. Beach gear, watercraft, photographers, captains, crafts, art, baked goods — Port Aransas locals offering what they have, what they do, and what they make.",
+    };
 
 export default async function LocalsPage({
   searchParams,
 }: {
   searchParams: Promise<{ mode?: string; cat?: string }>;
 }) {
+  if (!SERVICES_OFFERED) return <ServicesRetired />;
+
   const sp = await searchParams;
   const mode: ListingMode | "all" =
     sp.mode === "rent" || sp.mode === "hire" || sp.mode === "sell"

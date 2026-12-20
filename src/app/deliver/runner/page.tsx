@@ -9,14 +9,18 @@ import {
   formatUSD,
 } from "@/data/delivery-pricing";
 import { RESTAURANTS } from "@/data/delivery-restaurants";
+import ServicesRetired from "@/components/ServicesRetired";
+import { SERVICES_OFFERED, SERVICES_RETIRED_METADATA } from "@/data/services-status";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Drive for PAL — make beach-day money on the island",
-  description:
-    "Local runners only. Earn $20-35/hour running food from Port A spots to vacation rentals. Half our markup is yours, plus 100% of every tip, paid daily.",
-};
+export const metadata: Metadata = !SERVICES_OFFERED
+  ? SERVICES_RETIRED_METADATA
+  : {
+      title: "Drive for PAL — make beach-day money on the island",
+      description:
+        "Local runners only. Earn $20-35/hour running food from Port A spots to vacation rentals. Half our markup is yours, plus 100% of every tip, paid daily.",
+    };
 
 /**
  * Compute the typical-delivery economics example from live constants so
@@ -48,6 +52,8 @@ function exampleEconomics() {
 }
 
 export default function RunnerSignup() {
+  if (!SERVICES_OFFERED) return <ServicesRetired />;
+
   const ex = exampleEconomics();
 
   return (

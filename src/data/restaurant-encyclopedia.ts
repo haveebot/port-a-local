@@ -24,6 +24,7 @@
 import { businesses, type Business } from "./businesses";
 import { getActiveRestaurants } from "./delivery-restaurants";
 import type { DeliveryRestaurant } from "./delivery-types";
+import { SERVICES_OFFERED } from "@/data/services-status";
 
 export type FoodSpotState = "pal-delivery" | "call-direct" | "reservations";
 
@@ -84,13 +85,13 @@ export function getAllFoodSpots(): FoodSpot[] {
   const deliveryRestaurants = getActiveRestaurants();
   for (const d of deliveryRestaurants) {
     if (!d.isActive) continue;
-    const b = businesses.find(
-      (x) =>
-        x.slug === d.businessSlug ||
-        x.slug === d.slug ||
-        // Tolerant fallback: case-insensitive name match
+    const b =
+      businesses.find((x) => x.slug === d.businessSlug || x.slug === d.slug) ??
+      // Tolerant fallback: case-insensitive name match. Second, or Castaway's matches its
+      // bar listing first and shows up twice.
+      businesses.find((x) =>
         x.name.toLowerCase().includes(d.name.toLowerCase().replace(/^the\s+/i, "")),
-    );
+      );
     if (b) businessByDeliverySlug.set(d.slug, b);
   }
 
@@ -108,7 +109,11 @@ export function getAllFoodSpots(): FoodSpot[] {
       phone: b?.phone ?? d.phone,
       website: b?.website,
       hours: b?.hours,
-      state: "pal-delivery",
+      state: SERVICES_OFFERED
+        ? "pal-delivery"
+        : b && RESERVATIONS_SLUGS.has(b.slug)
+          ? "reservations"
+          : "call-direct",
       delivery: d,
       business: b,
       featured: b?.featured ?? false,

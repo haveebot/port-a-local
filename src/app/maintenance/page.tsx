@@ -5,6 +5,8 @@ import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import PortalIcon from "@/components/brand/PortalIcon";
+import ServicesRetired from "@/components/ServicesRetired";
+import { SERVICES_OFFERED } from "@/data/services-status";
 
 const SERVICE_TYPES = [
   "General Repair / Handyman",
@@ -106,6 +108,8 @@ export default function MaintenancePage() {
       setErrorMsg("Something went wrong. Please call us directly at (361) 455-8606.");
     }
   };
+
+  if (!SERVICES_OFFERED) return <ServicesRetired />;
 
   if (status === "success") {
     return (

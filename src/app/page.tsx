@@ -1,5 +1,6 @@
 import Navigation from "@/components/Navigation";
 import { RENTALS_OFFERED, RETIRED_RENTAL_HREFS } from "@/data/rentals-status";
+import { SERVICES_OFFERED, RETIRED_SERVICE_HREFS } from "@/data/services-status";
 import Hero from "@/components/Hero";
 import CategoryCard from "@/components/CategoryCard";
 import FeaturedSpots from "@/components/FeaturedSpots";
@@ -71,7 +72,9 @@ const ALL_SERVICE_TILES: ServiceTile[] = [
 ];
 
 const SERVICE_TILES: ServiceTile[] = ALL_SERVICE_TILES.filter(
-  (tile) => RENTALS_OFFERED || !RETIRED_RENTAL_HREFS.has(tile.href),
+  (tile) =>
+    (RENTALS_OFFERED || !RETIRED_RENTAL_HREFS.has(tile.href)) &&
+    (SERVICES_OFFERED || !RETIRED_SERVICE_HREFS.has(tile.href)),
 );
 
 export default function Home() {
@@ -210,6 +213,7 @@ export default function Home() {
       {/* Services on the Island — Book Direct, redesigned per C's mockup
           (2026-05-13 PR #4). Navy section bg, three colored tile cards
           with italic display headings + navy pill buttons + white icons. */}
+      {SERVICE_TILES.length > 0 && (
       <section className="py-24 bg-navy-900 relative">
         <div className="absolute top-0 left-0 right-0 coral-line" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -260,6 +264,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      )}
 
       {/* Order Local Delivery — restyled to match C's Canva mockup
           (2026-05-13 PR #6 follow-up). Full-bleed aerial bg with a
@@ -283,28 +288,42 @@ export default function Home() {
             {/* Title (right column on desktop, top on mobile) */}
             <div className="lg:order-2 text-center lg:text-right">
               <p className="text-white text-xs sm:text-sm tracking-[0.25em] uppercase font-semibold mb-5 drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)]">
-                Order Online &amp; Dine
+                {SERVICES_OFFERED ? "Order Online & Dine" : "Every Kitchen on the Island"}
               </p>
               <h2 className="font-display font-bold leading-[1.0] mb-6">
                 <span className="block italic text-white text-5xl sm:text-6xl lg:text-7xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]">
-                  Order Local
+                  {SERVICES_OFFERED ? "Order Local" : "Eat Local"}
                 </span>
                 <span className="block text-navy-900 text-5xl sm:text-6xl lg:text-7xl mt-1">
-                  Delivery
+                  {SERVICES_OFFERED ? "Delivery" : "Port Aransas"}
                 </span>
               </h2>
               <div className="h-px bg-white max-w-md mx-auto lg:ml-auto lg:mr-0 mb-6" />
               <p className="text-white text-base sm:text-lg font-light leading-relaxed max-w-md mx-auto lg:ml-auto lg:mr-0 drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)]">
-                40+ kitchens, full menus, real prices.
-                <br />
-                Order through PAL where we deliver.
-                <br />
-                Call direct from the rest.
+                {SERVICES_OFFERED ? (
+                  <>
+                    40+ kitchens, full menus, real prices.
+                    <br />
+                    Order through PAL where we deliver.
+                    <br />
+                    Call direct from the rest.
+                  </>
+                ) : (
+                  <>
+                    40+ kitchens, with menus and phone numbers.
+                    <br />
+                    Call ahead or walk in.
+                  </>
+                )}
               </p>
             </div>
 
             {/* Tiles (left column on desktop, below title on mobile) */}
-            <div className="lg:order-1 grid grid-cols-2 gap-3 sm:gap-4 max-w-md mx-auto lg:mx-0 w-full">
+            <div
+              className={`lg:order-1 grid gap-3 sm:gap-4 mx-auto lg:mx-0 w-full ${
+                SERVICES_OFFERED ? "grid-cols-2 max-w-md" : "grid-cols-1 max-w-[14rem]"
+              }`}
+            >
               <Link
                 href="/deliver"
                 className="group block rounded-2xl border-2 border-white p-3 sm:p-4 flex flex-col gap-3 hover:bg-white/10 transition-colors"
@@ -331,6 +350,7 @@ export default function Home() {
                 </div>
               </Link>
 
+              {SERVICES_OFFERED && (
               <Link
                 href="/deliver/runner"
                 className="group block rounded-2xl border-2 border-white p-3 sm:p-4 flex flex-col gap-3 hover:bg-white/10 transition-colors"
@@ -356,6 +376,7 @@ export default function Home() {
                   </svg>
                 </div>
               </Link>
+              )}
             </div>
           </div>
         </div>

@@ -31,3 +31,16 @@ All 13 scheduled jobs came out of `vercel.json`. The site, HQ and the code behin
 {"path": "/api/cron/beach-day-before", "schedule": "0 14,23 * * *"}
 {"path": "/api/cron/brons-digest", "schedule": "0 11,23 * * *"}
 ```
+
+## Same day: nothing can be bought or booked
+
+Winston, 12-20: "definitely shut delivery and all other monetizing options off".
+
+One switch, `SERVICES_OFFERED` in `src/data/services-status.ts`, turns off food delivery, housekeeping, maintenance requests, the Locals marketplace, and the runner, restaurant and cart vendor sign-ups. Beach and cart rentals were already off (`RENTALS_OFFERED`, 9-11).
+
+- The ten routes behind them answer 410 before they read anything. Their pages say it isn't available right now and are hidden from search engines.
+- `/deliver` stays up as the food index: every spot shows its phone, and no page has an order button.
+- Stripe had no open checkouts, payment links or subscriptions when this went in. Its webhooks still work.
+- Fixed on the way: the 7 service company pages and the 4 sit-down restaurant pages answered 404, and Castaway's was listed twice.
+
+**To bring it back:** put the jobs above back first, then set `SERVICES_OFFERED` to true.

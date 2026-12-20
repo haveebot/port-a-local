@@ -4,14 +4,18 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import LighthouseMark from "@/components/brand/LighthouseMark";
 import HousekeepingForm from "./HousekeepingForm";
+import ServicesRetired from "@/components/ServicesRetired";
+import { SERVICES_OFFERED, SERVICES_RETIRED_METADATA } from "@/data/services-status";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Housekeeping — Port A Local",
-  description:
-    "Book a Port Aransas vacation rental cleaning at $100/hr. 1-hour minimum, ~1 hour per 1,000 sqft. Local team, fully insured.",
-};
+export const metadata: Metadata = !SERVICES_OFFERED
+  ? SERVICES_RETIRED_METADATA
+  : {
+      title: "Housekeeping — Port A Local",
+      description:
+        "Book a Port Aransas vacation rental cleaning at $100/hr. 1-hour minimum, ~1 hour per 1,000 sqft. Local team, fully insured.",
+    };
 
 /**
  * `/housekeeping` — book a cleaning. PAL-owned shell-entity dispatch
@@ -24,6 +28,8 @@ export const metadata: Metadata = {
  * Stripe checkout product description, and admin email.
  */
 export default function HousekeepingPage() {
+  if (!SERVICES_OFFERED) return <ServicesRetired />;
+
   return (
     <main className="min-h-screen">
       <Navigation />

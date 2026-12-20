@@ -8,6 +8,7 @@ import { mirrorLocalsInquiryToWheelhouse } from "@/lib/localsDispatch";
 import { createLocalsOffer } from "@/data/locals-store";
 import { signLocalsToken } from "@/lib/locals-hmac";
 import { sendPalEmail } from "@/lib/palEmail";
+import { servicesRetired } from "@/lib/servicesRetired";
 
 const APP_URL =
   process.env.NEXT_PUBLIC_APP_URL ?? "https://theportalocal.com";
@@ -44,6 +45,9 @@ interface OfferBody {
  * listings to src/data/locals-listings.ts.
  */
 export async function POST(req: NextRequest) {
+  const retired = servicesRetired();
+  if (retired) return retired;
+
   let body: OfferBody;
   try {
     body = (await req.json()) as OfferBody;

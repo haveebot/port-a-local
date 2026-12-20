@@ -9,13 +9,16 @@ import {
   type FoodSpot,
 } from "@/data/restaurant-encyclopedia";
 import MetaPixelEvent from "@/components/MetaPixelEvent";
+import { SERVICES_OFFERED } from "@/data/services-status";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Eat in Port Aransas — every spot on the island | Port A Local",
   description:
-    "The food index for Port Aransas. Order delivery from PAL-partnered spots, or call any local restaurant directly. 40+ kitchens, every menu, one place.",
+    SERVICES_OFFERED
+      ? "The food index for Port Aransas. Order delivery from PAL-partnered spots, or call any local restaurant directly. 40+ kitchens, every menu, one place."
+      : "The food index for Port Aransas. 40+ kitchens with menus and phone numbers, so you can call any local restaurant directly.",
 };
 
 export default async function DeliverIndex() {
@@ -28,7 +31,9 @@ export default async function DeliverIndex() {
   );
   const palStores = palDelivery.filter((s) => s.delivery?.kind === "store");
 
-  const onlineDriverCount = (await getOnlineDriverIds().catch(() => [])).length;
+  const onlineDriverCount = SERVICES_OFFERED
+    ? (await getOnlineDriverIds().catch(() => [])).length
+    : 0;
 
   return (
     <main className="min-h-screen bg-sand-50">
@@ -52,11 +57,12 @@ export default async function DeliverIndex() {
             Every kitchen on the island.
           </h1>
           <p className="text-sand-300 font-light mt-2 max-w-2xl">
-            {all.length} spots in the food index. Order through PAL on the
-            ones we deliver. Call the rest direct — we&apos;ll keep adding
-            delivery as more partner up.
+            {SERVICES_OFFERED
+              ? `${all.length} spots in the food index. Order through PAL on the ones we deliver. Call the rest direct — we'll keep adding delivery as more partner up.`
+              : `${all.length} spots in the food index, with menus and phone numbers. Call direct or walk in.`}
           </p>
 
+          {SERVICES_OFFERED && (
           <div className="flex items-center gap-3 mt-4 flex-wrap">
             {onlineDriverCount > 0 ? (
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-bold">
@@ -74,10 +80,12 @@ export default async function DeliverIndex() {
               direct · {reservations.length} sit-down
             </span>
           </div>
+          )}
         </div>
       </header>
 
       {/* PROVE IT — marketing salvo on the food encyclopedia launch */}
+      {SERVICES_OFFERED && (
       <section className="bg-coral-500 text-white border-b-4 border-coral-700">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
           <p className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-coral-100 mb-3">
@@ -120,6 +128,7 @@ export default async function DeliverIndex() {
           </p>
         </div>
       </section>
+      )}
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
         {/* SECTION 1 — PAL Delivery (restaurants) */}
@@ -172,10 +181,10 @@ export default async function DeliverIndex() {
             <div className="flex items-baseline justify-between mb-5 flex-wrap gap-2">
               <h2 className="font-display text-xl font-bold text-navy-900 flex items-center gap-2">
                 <span>📞</span>
-                Or order direct
+                {SERVICES_OFFERED ? "Or order direct" : "Call direct"}
               </h2>
               <p className="text-[10px] tracking-widest uppercase text-navy-500 font-mono">
-                {callDirect.length} more spots
+                {callDirect.length} {SERVICES_OFFERED ? "more spots" : "spots"}
               </p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -184,9 +193,9 @@ export default async function DeliverIndex() {
               ))}
             </div>
             <p className="text-[11px] text-navy-500 font-light mt-4 italic">
-              These spots aren&apos;t on PAL delivery yet — call them direct
-              for now, and we&apos;ll keep working to bring them on. Want
-              your favorite added?{" "}
+              {SERVICES_OFFERED
+                ? "These spots aren't on PAL delivery yet — call them direct for now, and we'll keep working to bring them on. Want your favorite added?"
+                : "Know a spot we're missing?"}{" "}
               <a
                 href="mailto:hello@theportalocal.com?subject=Restaurant%20suggestion"
                 className="text-coral-700 hover:text-coral-900 font-semibold"
@@ -222,6 +231,8 @@ export default async function DeliverIndex() {
           </section>
         )}
 
+        {SERVICES_OFFERED && (
+          <>
         <div className="mt-12 bg-white border border-sand-200 rounded-xl p-6">
           <p className="text-[10px] font-bold tracking-widest uppercase text-coral-600 mb-2">
             How PAL delivery works
@@ -284,6 +295,8 @@ export default async function DeliverIndex() {
             Apply →
           </Link>
         </div>
+          </>
+        )}
       </div>
     </main>
   );

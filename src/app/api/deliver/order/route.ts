@@ -13,6 +13,7 @@ import {
 import { getRestaurant, isOpenNow } from "@/data/delivery-restaurants";
 import { isDeliveryLive } from "@/data/delivery-launch";
 import { sendPalEmail } from "@/lib/palEmail";
+import { servicesRetired } from "@/lib/servicesRetired";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -149,6 +150,9 @@ interface OrderRequestBody {
  * and triggers driver dispatch.
  */
 export async function POST(req: NextRequest) {
+  const retired = servicesRetired();
+  if (retired) return retired;
+
   let body: OrderRequestBody;
   try {
     body = (await req.json()) as OrderRequestBody;

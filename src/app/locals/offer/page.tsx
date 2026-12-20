@@ -4,16 +4,22 @@ import { Suspense } from "react";
 import LighthouseMark from "@/components/brand/LighthouseMark";
 import LocalsBetaBanner from "@/components/locals/LocalsBetaBanner";
 import OfferForm from "./OfferForm";
+import ServicesRetired from "@/components/ServicesRetired";
+import { SERVICES_OFFERED, SERVICES_RETIRED_METADATA } from "@/data/services-status";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "List your stuff or your services — PAL Locals",
-  description:
-    "Got a paddleboard sitting in your garage? Take photos for a living? Drive a beach setup once a weekend? List it on PAL Locals. We send you the customers.",
-};
+export const metadata: Metadata = !SERVICES_OFFERED
+  ? SERVICES_RETIRED_METADATA
+  : {
+      title: "List your stuff or your services — PAL Locals",
+      description:
+        "Got a paddleboard sitting in your garage? Take photos for a living? Drive a beach setup once a weekend? List it on PAL Locals. We send you the customers.",
+    };
 
 export default function OfferPage() {
+  if (!SERVICES_OFFERED) return <ServicesRetired />;
+
   return (
     <main className="min-h-screen bg-sand-50">
       <LocalsBetaBanner />

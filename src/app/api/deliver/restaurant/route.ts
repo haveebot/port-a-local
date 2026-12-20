@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { mirrorRestaurantSignup } from "@/lib/vendorPipelineDispatch";
 import { sendPalEmail } from "@/lib/palEmail";
+import { servicesRetired } from "@/lib/servicesRetired";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -27,6 +28,9 @@ interface RestaurantBody {
  * pipeline" thread. No Stripe, no DB.
  */
 export async function POST(req: NextRequest) {
+  const retired = servicesRetired();
+  if (retired) return retired;
+
   let body: RestaurantBody;
   try {
     body = (await req.json()) as RestaurantBody;
